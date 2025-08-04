@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.E.P.P.B.O. - Centro Educativo Parroquial Padre Bruno Otte</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body style="background-color: #f5f5f5; color: #333;">
+
+ <!-- Navegación -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #5c0014;">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#">
+            <img src="img/logo.png" alt="Logo C.E.P.P.B.O." style="height: 50px; margin-right: 10px;">
+            C.E.P.P.B.O.
+        </a>
+        <!-- Botón de menú responsive -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Opciones del menú -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                
+                <li class="nav-item"><a class="nav-link" href="php/calendar.html"><i class="fas fa-calendar-alt"></i> Calendario</a></li>
+                <li class="nav-item"><a class="nav-link" href="php/Galeria_publica.html"><i class="fas fa-images"></i> Galería</a></li>
+                <li class="nav-item"><a class="nav-link" href="#mapa"><i class="fas fa-map-marker-alt"></i> Localización</a></li>
+                <li class="nav-item"><a class="nav-link" href="#noticias"><i class="fas fa-newspaper"></i> Noticias</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+                <!-- Icono de acceso restringido -->
+                <li class="nav-item">
+    <a class="nav-link text-white" href="php/login.html" title="Acceso Restringido" style="font-size: 0.8rem;">
+        <i class="fas fa-lock"></i>
+    </a>
+</li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <!-- Sección de Bienvenida -->
+    <header id="inicio" class="text-center py-5" style="background-color: #800020; color: #ffffff;">
+    <div class="container">
+        <h1 class="display-4 font-weight-bold mb-3">Centro Educativo Parroquial Padre Bruno Otte</h1>
+        <h2 class="lead font-italic mb-4" style="font-size: 3rem;">Proyecto Institucional</h2>
+        <p style="font-size: 1.8rem;">"Educando para la vida"</p>
+    </div>
+</header>
+
+    <!-- Sobre Nosotros -->
+    <section id="sobre-nosotros" class="container my-5 py-5" style="background-color: #f9f9f9; border-radius: 10px;">
+        <h2 class="text-center mb-4"><i class="fas fa-school"></i> Sobre Nosotros</h2>
+        <p class="text-center">
+            El Centro Educativo Parroquial Padre Bruno Otte se dedica a ofrecer una educación integral basada en valores cristianos y una sólida formación académica. Nuestro objetivo es formar estudiantes comprometidos con la sociedad, capaces de construir un futuro mejor.
+        </p>
+    </section>
+
+    <section id="carrusel" class="container my-5 py-5" style="background-color: #e6e6e6; border-radius: 10px;">
+    <h2 class="text-center mb-4"><i class="fas fa-images"></i> Galería</h2>
+    <div id="customCarousel" class="carousel slide carousel-fade" data-ride="carousel">
+        <?php
+        // Obtiene todas las categorías dinámicamente desde el directorio "uploads"
+        $categories = glob("php/uploads/*", GLOB_ONLYDIR);
+        $images = [];
+
+        // Recorre cada categoría y obtiene las imágenes
+        foreach ($categories as $category) {
+            $categoryName = basename($category);
+            $categoryLabel = ucfirst(str_replace('_', ' ', $categoryName)); // Formato de texto legible
+            $images[$categoryName] = [
+                'label' => $categoryLabel,
+                'files' => glob("$category/*.{jpg,png,gif,jpeg,JPG,PNG,GIF,JPEG}", GLOB_BRACE)
+            ];
+        }
+        ?>
+
+        <!-- Indicadores del carrusel -->
+        <ol class="carousel-indicators">
+            <?php
+            $slideIndex = 0;
+            foreach ($images as $category) {
+                foreach ($category['files'] as $image) {
+                    echo "<li data-target='#customCarousel' data-slide-to='{$slideIndex}' " . ($slideIndex === 0 ? 'class="active"' : '') . "></li>";
+                    $slideIndex++;
+                }
+            }
+            ?>
+        </ol>
+
+        <!-- Contenido del carrusel -->
+        <div class="carousel-inner">
+            <?php
+            $slideIndex = 0;
+            foreach ($images as $category) {
+                $categoryLabel = $category['label'];
+                foreach ($category['files'] as $image) {
+                    $activeClass = $slideIndex === 0 ? 'active' : '';
+                    echo "
+                    <div class='carousel-item $activeClass'>
+                        <img src='$image' class='d-block w-100' alt='$categoryLabel'>
+                        <div class='carousel-caption d-none d-md-block custom-caption'>
+                            <h5>{$categoryLabel}</h5>
+                            <p>Imágenes relacionadas con {$categoryLabel}.</p>
+                        </div>
+                    </div>";
+                    $slideIndex++;
+                }
+            }
+            ?>
+        </div>
+
+        <!-- Controles de navegación -->
+        <a class="carousel-control-prev" href="#customCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Anterior</span>
+        </a>
+        <a class="carousel-control-next" href="#customCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Siguiente</span>
+        </a>
+    </div>
+</section>
+
+
+    <!-- Programas Académicos -->
+    <section id="programas" class="container my-5 py-5" style="background-color: #f9f9f9; border-radius: 10px;">
+        <h2 class="text-center mb-4"><i class="fas fa-book-open"></i> Programas Académicos</h2>
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <i class="fas fa-chalkboard-teacher fa-2x mb-2"></i>
+                <h4>Educación Primaria</h4>
+                <p>Enfocada en la formación de las bases académicas y valores fundamentales en un ambiente seguro y de apoyo.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-graduation-cap fa-2x mb-2"></i>
+                <h4>Educación Secundaria</h4>
+                <p>Desarrollo de habilidades críticas y preparación académica para continuar con la educación superior.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-people-carry fa-2x mb-2"></i>
+                <h4>Actividades Extracurriculares</h4>
+                <p>Ofrecemos deportes, artes y actividades de servicio a la comunidad para complementar la formación académica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Misión y Visión -->
+    <section id="mision-vision" class="container my-5 py-5" style="background-color: #e6e6e6; border-radius: 10px;">
+        <h2 class="text-center mb-4">Nuestra Misión y Visión</h2>
+        <div class="row">
+            <div class="col-md-6 text-center">
+                <div class="p-4" style="background-color: #5c0014; border-radius: 10px;">
+                    <i class="fas fa-bullseye fa-3x mb-3" style="color: #ffffff;"></i>
+                    <h3 class="text-white">Misión</h3>
+                    <p class="text-light">Formar íntegramente a los jóvenes promoviendo el desarrollo de competencias que les permitan convivir con un compromiso profesional cristiano, enfocado hacia el desarrollo social, cultural, religioso y económico del país; con la finalidad de lograr la formación de personas capaces de luchar por una sociedad más justa y más humana. Formar jóvenes confiados en poder escuchar la voz del Espíritu de Dios que los llama a un servicio misionero consigo mismo y con la sociedad.</p>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <div class="p-4" style="background-color: #5c0014; border-radius: 10px;">
+                    <i class="fas fa-eye fa-3x mb-3" style="color: #ffffff;"></i>
+                    <h3 class="text-white">Visión</h3>
+                    <p class="text-light">Jóvenes honestos, responsables, respetuosos, solidarios, tolerantes, con actitud crítica, reflexiva y proactiva para que se constituyan en agentes multiplicadores de justicia y paz en una sociedad formada por diferentes culturas, tradiciones religiosas e ideológicas filosóficas distintas, y con hermanos marginados. Jóvenes conscientes de sus derechos y de sus deberes e inspirados en el reino de Dios, que buscan la convivencia armónica consigo mismo, con los demás, con el ambiente que los rodea y con Dios; y que buscan la transformación de su realidad local y nacional, con un proyecto de vida centrado en la Santísima Trinidad, en el mensaje de Jesús y en la persona.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Noticias Recientes -->
+<section id="noticias" class="container my-5 py-5" style="background-color: #f9f9f9; border-radius: 10px;">
+    <h2 class="text-center mb-4"><i class="fas fa-newspaper"></i> Noticias Recientes</h2>
+    <div class="row">
+        <!-- Noticia 1 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-building"></i></div>
+                    <h5 class="card-title font-weight-bold">Inauguración de Nuevo Edificio</h5>
+                    <p class="text-muted font-weight-bold">10 de Marzo, 2024 - 10:00 am</p>
+                    <p class="card-text">Te invitamos a la inauguración de nuestro nuevo edificio educativo. ¡Acompáñanos en este logro!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 2 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-flask"></i></div>
+                    <h5 class="card-title font-weight-bold">Feria de Ciencias 2024</h5>
+                    <p class="text-muted font-weight-bold">25 de Abril, 2024 - 8:00 am</p>
+                    <p class="card-text">Nuestros estudiantes presentan proyectos innovadores en la Feria de Ciencias.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 3 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-users"></i></div>
+                    <h5 class="card-title font-weight-bold">Día de la Familia</h5>
+                    <p class="text-muted font-weight-bold">15 de Mayo, 2024</p>
+                    <p class="card-text">Celebraremos el Día de la Familia en nuestro campus con actividades recreativas y culturales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 4 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-basketball-ball"></i></div>
+                    <h5 class="card-title font-weight-bold">Competencia Deportiva</h5>
+                    <p class="text-muted font-weight-bold">1 de Junio, 2024</p>
+                    <p class="card-text">Participa en nuestra Competencia Interescolar de Deportes con varias disciplinas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 5 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-music"></i></div>
+                    <h5 class="card-title font-weight-bold">Concierto de Fin de Año</h5>
+                    <p class="text-muted font-weight-bold">15 de Diciembre, 2024</p>
+                    <p class="card-text">Disfruta de nuestro concierto de fin de año con el coro y la banda estudiantil.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Noticia 6 -->
+        <div class="col-md-6 mb-4">
+            <div class="card news-card h-100 text-center shadow-lg" style="border: 2px solid #800020; transition: transform 0.3s, box-shadow 0.3s;">
+                <div class="card-body">
+                    <div class="icon-circle mb-3"><i class="fas fa-campground"></i></div>
+                    <h5 class="card-title font-weight-bold">Campamento Juvenil 2024</h5>
+                    <p class="text-muted font-weight-bold">20 de Julio, 2024</p>
+                    <p class="card-text">Los estudiantes de secundaria participarán en un campamento juvenil para desarrollar habilidades de liderazgo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Mapa -->
+    <section id="mapa" class="container my-5 py-5" style="background-color: #e6e6e6; border-radius: 10px;">
+        <h2 class="text-center mb-4"><i class="fas fa-map-marker-alt"></i> Ubicación de la Institución</h2>
+        <div class="map-container">
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.6289639558136!2d-54.31240572482612!3d-24.0687358784545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f4b117a999798f%3A0x95089d7848d51f69!2sColegio%20Privado%20Centro%20Educativo%20Parroquial%20Padre%20Bruno%20Otte!5e1!3m2!1ses!2spy!4v1728496727948!5m2!1ses!2spy"
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="footer text-center py-4" style="background-color: #5c0014;">
+        <div class="container">
+            <p class="text-white mr-3">&copy; 2024 C.E.P.P.B.O. - Centro Educativo Parroquial Padre Bruno Otte</p>
+            <p class="text-white mr-3">Educando Para la Vida</p>
+            <div>
+                <a href="#" class="text-white mr-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/ceppbo_oficial" class="text-white"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="JS/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editar Categoría</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label, select, input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #961010;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #7a0e0e;
+    }
+    #mensaje {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form onsubmit="renombrarCategoria(); return false;">
+    <h2>Editar Categoría</h2>
+
+    <label for="currentCategory">Categoría actual:</label>
+    <select id="currentCategory" required>
+      <option value="animales">Animales</option>
+      <option value="paisajes">Paisajes</option>
+      <option value="otros">Otros</option>
+    </select>
+
+    <label for="newCategoryName">Nuevo nombre:</label>
+    <input type="text" id="newCategoryName" placeholder="Ej: naturaleza" required />
+
+    <button type="submit">Renombrar</button>
+  </form>
+
+  <div id="mensaje"></div>
+
+  <script>
+    const categorias = ["animales", "paisajes", "otros"];
+
+    function renombrarCategoria() {
+      const actual = document.getElementById("currentCategory").value.trim().toLowerCase();
+      const nuevo = document.getElementById("newCategoryName").value.trim().toLowerCase();
+      const mensaje = document.getElementById("mensaje");
+
+      if (!nuevo || nuevo === "") {
+        mensaje.innerText = "⚠️ El nuevo nombre no puede estar vacío.";
+        mensaje.style.color = "orange";
+        return;
+      }
+
+      if (categorias.includes(nuevo)) {
+        mensaje.innerText = "⚠️ Esa categoría ya existe.";
+        mensaje.style.color = "orange";
+        return;
+      }
+
+      const index = categorias.indexOf(actual);
+      if (index !== -1) {
+        categorias[index] = nuevo;
+        mensaje.innerText = "✅ Categoría renombrada correctamente.";
+        mensaje.style.color = "green";
+
+        // Opcional: actualizar la lista en el select
+        const select = document.getElementById("currentCategory");
+        select.options[index].text = nuevo.charAt(0).toUpperCase() + nuevo.slice(1);
+        select.options[index].value = nuevo;
+      } else {
+        mensaje.innerText = "❌ Categoría no encontrada.";
+        mensaje.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería Restringida</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #961010f6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+    }
+    footer {
+      background-color: #831717;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+    }
+    form {
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    form label, form input, form select {
+      display: block;
+      margin-bottom: 10px;
+    }
+    form input, form select, button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #880f0f;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #9b0808;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .gallery-item {
+      position: relative;
+      background: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .gallery-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+    .delete-button {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(255, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      width: 25px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logout-btn {
+      display: inline-block;
+      background-color: #440000;
+      color: white;
+      padding: 8px 15px;
+      margin-top: 10px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .logout-btn:hover {
+      background-color: #660000;
+    }
+  </style>
+
+  <script>
+    // Redirección si no hay login simulado
+    if (localStorage.getItem('loggedin') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Galería Restringida</h1>
+  </header>
+  <main>
+    <form>
+      <label for="newCategory">Nueva Categoría:</label>
+      <input type="text" id="newCategory" placeholder="Ingrese el nombre de la nueva categoría" required>
+      <button type="button">Crear Categoría</button>
+    </form>
+
+    <form>
+      <label for="oldCategory">Selecciona la categoría a editar:</label>
+      <select id="oldCategory" required>
+        <option>Animales</option>
+        <option>Paisajes</option>
+        <option>Otros</option>
+      </select>
+      <label for="newCategoryName">Nuevo Nombre:</label>
+      <input type="text" id="newCategoryName" placeholder="Nuevo nombre para la categoría" required>
+      <button type="button">Editar Categoría</button>
+    </form>
+
+    <form>
+      <label for="category">Selecciona una categoría:</label>
+      <select id="category" required></select>
+      <input type="file" id="imageUpload" accept="image/*" required>
+      <img id="preview" src="" alt="Vista previa" style="display:none;">
+      <button type="button">Subir Foto</button>
+    </form>
+
+    <section id="gallery">
+      <h2>Imágenes Cargadas</h2>
+    </section>
+  </main>
+  <footer>
+    <p>© 2024 Institución Educativa - Todos los derechos reservados</p>
+    <a href="#" onclick="logout()" class="logout-btn">Cerrar Sesión</a>
+  </footer>
+
+  <script>
+    const categorias = ["animales", "paisajes", "otros"];
+    const select = document.getElementById("category");
+    categorias.forEach(cat => {
+      const option = document.createElement("option");
+      option.value = cat;
+      option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      select.appendChild(option);
+    });
+
+    const galeria = {
+      "Animales": ["uploads/animales/gato.jpg", "uploads/animales/perro.jpg"],
+      "Paisajes": ["uploads/paisajes/montaña.jpg", "uploads/paisajes/rio.jpg"]
+    };
+
+    const galleryContainer = document.getElementById("gallery");
+    for (const categoria in galeria) {
+      const titulo = document.createElement("h3");
+      titulo.textContent = categoria;
+      galleryContainer.appendChild(titulo);
+
+      const grid = document.createElement("div");
+      grid.className = "gallery-grid";
+
+      galeria[categoria].forEach((img) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        const btn = document.createElement("button");
+        btn.className = "delete-button";
+        btn.innerText = "×";
+        btn.onclick = () => deleteImage(img);
+
+        const imagen = document.createElement("img");
+        imagen.src = img;
+        imagen.alt = "Imagen";
+
+        item.appendChild(btn);
+        item.appendChild(imagen);
+        grid.appendChild(item);
+      });
+
+      galleryContainer.appendChild(grid);
+    }
+
+    function deleteImage(path) {
+      alert("Simulación: Imagen eliminada: " + path);
+    }
+
+    function logout() {
+      localStorage.removeItem('loggedin');
+      window.location.href = 'login.html';
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const fileInput = document.getElementById("imageUpload");
+      const preview = document.getElementById("preview");
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        if (file && file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          preview.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

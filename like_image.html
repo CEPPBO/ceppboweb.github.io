@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galería con Likes</title>
+  <style>
+    .gallery-item {
+      display: inline-block;
+      margin: 15px;
+      text-align: center;
+    }
+    .gallery-item img {
+      max-width: 150px;
+      border-radius: 5px;
+    }
+    .like-button {
+      background-color: #961010;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Galería con Me Gusta</h2>
+  <div class="gallery-grid">
+
+    <div class="gallery-item" data-id="gato">
+      <img src="uploads/animales/gato.jpg" alt="Gato">
+      <p><span id="likes-gato">0</span> Me gusta</p>
+      <button class="like-button" onclick="darLike('gato')">❤️ Me gusta</button>
+    </div>
+
+    <div class="gallery-item" data-id="perro">
+      <img src="uploads/animales/perro.jpg" alt="Perro">
+      <p><span id="likes-perro">0</span> Me gusta</p>
+      <button class="like-button" onclick="darLike('perro')">❤️ Me gusta</button>
+    </div>
+
+  </div>
+
+  <script>
+    function darLike(imageId) {
+      const key = "likes_" + imageId;
+      let likes = parseInt(localStorage.getItem(key) || "0");
+      likes++;
+      localStorage.setItem(key, likes);
+      document.getElementById("likes-" + imageId).innerText = likes;
+    }
+
+    // Al cargar, actualizar contadores desde localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".gallery-item").forEach(item => {
+        const id = item.getAttribute("data-id");
+        const key = "likes_" + id;
+        const count = parseInt(localStorage.getItem(key) || "0");
+        document.getElementById("likes-" + id).innerText = count;
+      });
+    });
+  </script>
+
+</body>
+</html>

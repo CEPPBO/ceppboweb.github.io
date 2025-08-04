@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crear Categoría</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label, input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #880f0f;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #660000;
+    }
+    #mensaje {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form onsubmit="crearCategoria(); return false;">
+    <h2>Crear Nueva Categoría</h2>
+    <label for="nuevaCategoria">Nombre de la categoría:</label>
+    <input type="text" id="nuevaCategoria" placeholder="Ej: naturaleza" required />
+    <button type="submit">Crear Categoría</button>
+  </form>
+
+  <div id="mensaje"></div>
+
+  <script>
+    // Simula las categorías ya existentes
+    const categorias = ["animales", "paisajes", "otros"];
+
+    function crearCategoria() {
+      const input = document.getElementById("nuevaCategoria");
+      const nueva = input.value.trim().toLowerCase().replace(/[^a-z0-9_\-]/gi, "_");
+      const mensaje = document.getElementById("mensaje");
+
+      if (nueva === "") {
+        mensaje.innerText = "⚠️ El nombre de la categoría no puede estar vacío.";
+        mensaje.style.color = "orange";
+        return;
+      }
+
+      if (categorias.includes(nueva)) {
+        mensaje.innerText = "⚠️ Esa categoría ya existe.";
+        mensaje.style.color = "orange";
+        return;
+      }
+
+      categorias.push(nueva);
+      mensaje.innerText = `✅ Categoría '${nueva}' creada correctamente (simulación).`;
+      mensaje.style.color = "green";
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cerrar Sesión</title>
+  <script>
+    // Elimina el estado "logueado" de localStorage
+    localStorage.removeItem("loggedin");
+    // Redirige a la página de login
+    window.location.href = "login.html";
+  </script>
+
+  <a href="#" onclick="logout()" class="logout-btn">Cerrar Sesión</a>
+
+<script>
+  function logout() {
+    localStorage.removeItem("loggedin");
+    window.location.href = "login.html";
+  }
+</script>
+
+</head>
+<body>
+</body>
+</html>
